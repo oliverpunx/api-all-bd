@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest==9.1.1
+pytest-cov==7.1.0
+httpx==0.28.1
+ruff
+bandit
+pip-audit
+sqlglot==30.23.0          # tools/sql2dsl.py (conversor SQL -> DSL, uso local)

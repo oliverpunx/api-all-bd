@@ -1,0 +1,50 @@
+# Entorno local: API + PostgreSQL de metadatos.
+# Perfil "targets" levanta BDs de ejemplo para pruebas de integración:
+#   docker compose --profile targets up -d
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DBG_METADATA_DB_URL: postgresql+psycopg://dbgateway:dbgateway@meta-db:5432/dbgateway
+    ports: ["8000:8000"]
+    depends_on: [meta-db]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  meta-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dbgateway
+      POSTGRES_PASSWORD: dbgateway   # sólo para desarrollo local
+      POSTGRES_DB: dbgateway
+    volumes: [meta-data:/var/lib/postgresql/data]
+
+  pg-target:
+    profiles: [targets]
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: Target!Pass-2026, POSTGRES_DB: shop}
+    ports: ["55432:5432"]
+
+  mysql-target:
+    profiles: [targets]
+    image: mysql:8.4
+    environment: {MYSQL_ROOT_PASSWORD: Target!Pass-2026, MYSQL_DATABASE: shop}
+    ports: ["53306:3306"]
+
+  mssql-target:
+    profiles: [targets]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment: {ACCEPT_EULA: "Y", MSSQL_SA_PASSWORD: Target!Pass-2026}
+    ports: ["51433:1433"]
+
+  oracle-target:
+    profiles: [targets]
+    image: gvenzl/oracle-free:23-slim
+    environment: {ORACLE_PASSWORD: Target!Pass-2026}
+    ports: ["51521:1521"]
+
+volumes:
+  meta-data:

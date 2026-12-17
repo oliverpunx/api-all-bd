@@ -1,0 +1,16 @@
+# --- Núcleo ---
+fastapi==0.143.1
+uvicorn[standard]==0.53.0
+pydantic==2.13.5
+pydantic-settings==2.16.0
+email-validator==2.3.0
+SQLAlchemy==2.1.4
+# --- Seguridad ---
+argon2-cffi==25.1.0
+PyJWT==2.15.0
+cryptography==50.0.1
+# --- Drivers de BD destino ---
+psycopg[binary]==3.3.6       # PostgreSQL
+PyMySQL==1.2.3               # MySQL / MariaDB
+pyodbc==5.3.0                # SQL Server (requiere msodbcsql18 en el sistema)
+oracledb==26.0.1             # Oracle (modo thin, sin Instant Client)
